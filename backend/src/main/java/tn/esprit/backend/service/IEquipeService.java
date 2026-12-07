@@ -1,12 +1,13 @@
 package tn.esprit.backend.service;
 
+import tn.esprit.backend.dto.EquipeDTO;
 import tn.esprit.backend.entity.Equipe;
 
 import java.util.List;
 
 public interface IEquipeService {
-    Equipe addEquipe(Equipe equipe);
-    Equipe updateEquipe(Equipe equipe);
+    Equipe addEquipe(EquipeDTO equipe);
+    Equipe updateEquipe(EquipeDTO equipe);
     void deleteEquipe(Long id);
     Equipe getEquipeById(Long id);
     List<Equipe> getAllEquipes();

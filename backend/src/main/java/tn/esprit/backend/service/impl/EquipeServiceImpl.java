@@ -2,6 +2,7 @@ package tn.esprit.backend.service.impl;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.backend.dto.EquipeDTO;
 import tn.esprit.backend.entity.Entreprise;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.entity.Projet;
@@ -21,13 +22,13 @@ public class EquipeServiceImpl implements IEquipeService {
     ProjetRepository projetRepository;
 
     @Override
-    public Equipe addEquipe(Equipe equipe) {
-        return equipeRepository.save(equipe);
+    public Equipe addEquipe(EquipeDTO equipeDTO) {
+        return equipeRepository.save(toEntity(equipeDTO));
     }
 
     @Override
-    public Equipe updateEquipe(Equipe equipe) {
-        return equipeRepository.save(equipe);
+    public Equipe updateEquipe(EquipeDTO equipeDTO) {
+        return equipeRepository.save(toEntity(equipeDTO));
     }
 
     @Override
@@ -64,5 +65,18 @@ public class EquipeServiceImpl implements IEquipeService {
         Projet projet = projetRepository.findById(projetId).orElse(null);
         equipe.getProjets().add(projet);
         return equipeRepository.save(equipe);
+    }
+
+    private Equipe toEntity(EquipeDTO equipeDTO) {
+        Entreprise entreprise = equipeDTO.getEntrepriseId() == null
+                ? null
+                : entrepriseRepository.getReferenceById(equipeDTO.getEntrepriseId());
+
+        Equipe equipe = new Equipe();
+        equipe.setId(equipeDTO.getId());
+        equipe.setNom(equipeDTO.getNom());
+        equipe.setSpecialite(equipeDTO.getSpecialite());
+        equipe.setEntreprise(entreprise);
+        return equipe;
     }
 }

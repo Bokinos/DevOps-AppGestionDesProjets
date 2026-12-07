@@ -11,7 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/entreprise")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origin}")
 public class EntrepriseController {
 
     IEntrepriseService entrepriseService;
@@ -56,10 +56,10 @@ public class EntrepriseController {
         if (entreprise == null) {
             return null;
         }
-        return Entreprise.builder()
-                .id(entreprise.getId())
-                .nom(entreprise.getNom())
-                .adresse(entreprise.getAdresse())
-                .build();
+        Entreprise entity = new Entreprise();
+        entity.setId(entreprise.getId());
+        entity.setNom(entreprise.getNom());
+        entity.setAdresse(entreprise.getAdresse());
+        return entity;
     }
 }

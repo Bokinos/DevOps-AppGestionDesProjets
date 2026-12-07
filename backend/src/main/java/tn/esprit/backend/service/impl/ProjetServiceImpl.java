@@ -2,6 +2,7 @@ package tn.esprit.backend.service.impl;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.backend.dto.ProjetDTO;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.repository.ProjetRepository;
 import tn.esprit.backend.service.IProjetService;
@@ -15,13 +16,13 @@ public class ProjetServiceImpl implements IProjetService {
     ProjetRepository projetRepository;
 
     @Override
-    public Projet addProjet(Projet projet) {
-        return projetRepository.save(projet);
+    public Projet addProjet(ProjetDTO projetDTO) {
+        return projetRepository.save(toEntity(projetDTO));
     }
 
     @Override
-    public Projet updateProjet(Projet projet) {
-        return projetRepository.save(projet);
+    public Projet updateProjet(ProjetDTO projetDTO) {
+        return projetRepository.save(toEntity(projetDTO));
     }
 
     @Override
@@ -37,5 +38,12 @@ public class ProjetServiceImpl implements IProjetService {
     @Override
     public List<Projet> getAllProjets() {
         return projetRepository.findAll();
+    }
+
+    private Projet toEntity(ProjetDTO projetDTO) {
+        Projet projet = new Projet();
+        projet.setId(projetDTO.getId());
+        projet.setSujet(projetDTO.getSujet());
+        return projet;
     }
 }

@@ -2,6 +2,7 @@ package tn.esprit.backend.service.impl;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.backend.dto.ProjetDetailleDTO;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.entity.ProjetDetaille;
 import tn.esprit.backend.repository.ProjetDetailleRepository;
@@ -18,13 +19,13 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
     ProjetRepository projetRepository;
 
     @Override
-    public ProjetDetaille addProjetDetaille(ProjetDetaille projetDetaille) {
-        return projetDetailleRepository.save(projetDetaille);
+    public ProjetDetaille addProjetDetaille(ProjetDetailleDTO projetDetailleDTO) {
+        return projetDetailleRepository.save(toEntity(projetDetailleDTO));
     }
 
     @Override
-    public ProjetDetaille updateProjetDetaille(ProjetDetaille projetDetaille) {
-        return projetDetailleRepository.save(projetDetaille);
+    public ProjetDetaille updateProjetDetaille(ProjetDetailleDTO projetDetailleDTO) {
+        return projetDetailleRepository.save(toEntity(projetDetailleDTO));
     }
 
     @Override
@@ -53,5 +54,20 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
         Projet projet = projetRepository.findById(projetId).orElse(null);
         projetDetaille.setProjet(projet);
         return projetDetailleRepository.save(projetDetaille);
+    }
+
+    private ProjetDetaille toEntity(ProjetDetailleDTO projetDetailleDTO) {
+        Projet projet = projetDetailleDTO.getProjetId() == null
+                ? null
+                : projetRepository.getReferenceById(projetDetailleDTO.getProjetId());
+
+        return ProjetDetaille.builder()
+                .id(projetDetailleDTO.getId())
+                .description(projetDetailleDTO.getDescription())
+                .technologie(projetDetailleDTO.getTechnologie())
+                .coutProvisoire(projetDetailleDTO.getCoutProvisoire())
+                .dateDebut(projetDetailleDTO.getDateDebut())
+                .projet(projet)
+                .build();
     }
 }
