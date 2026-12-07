@@ -24,6 +24,21 @@ pipeline {
                 }
             }
         }
+        stage('Analyse SonarQube') {
+            steps {
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                    dir('backend') {
+                        sh '''
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                              -Dsonar.projectKey=studentmang-app \
+                              -Dsonar.projectName=studentmang-app \
+                              -Dsonar.host.url=http://localhost:9000 \
+                              -Dsonar.token=$SONAR_TOKEN
+                        '''
+                    }
+                }
+            }
+        }
 
         stage("Création de l'image Docker") {
             steps {
