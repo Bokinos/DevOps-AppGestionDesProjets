@@ -24,6 +24,13 @@ pipeline {
                 }
             }
         }
+        stage('Tests unitaires') {
+            steps {
+                dir('backend') {
+                    sh 'mvn test'
+                }
+            }
+        }
         stage('Analyse SonarQube') {
             steps {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
@@ -33,6 +40,7 @@ pipeline {
                               -Dsonar.projectKey=studentmang-app \
                               -Dsonar.projectName=studentmang-app \
                               -Dsonar.host.url=http://localhost:9000 \
+                              -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
                               -Dsonar.token=$SONAR_TOKEN
                         '''
                     }
